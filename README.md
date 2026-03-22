@@ -50,6 +50,8 @@ This project demonstrates a real-world data engineering pipeline using Microsoft
 
 > **Orchestration:** Data Factory triggers all three notebooks sequentially, passing `start_date` and `end_date` as parameters.
 
+![Data Factory Pipeline](assets/pipeline.png)
+
 ---
 
 ## Power BI Dashboard
@@ -60,7 +62,7 @@ This project demonstrates a real-world data engineering pipeline using Microsoft
 
 ## Project Structure
 
-```
+```text
 📦 earthquakes-data-engineering-microsoft-fabric/
 │
 ├── 📓 01_bronze_raw_ingestion.ipynb        # Raw data ingestion from USGS API → JSON in Lakehouse Files
@@ -69,6 +71,7 @@ This project demonstrates a real-world data engineering pipeline using Microsoft
 │
 ├── 📁 assets/                              # Images and diagrams for documentation
 │   ├── 🖼️ architecture.png                 # Architecture diagram
+│   ├── 🖼️ pipeline.png                     # Data Factory pipeline execution screenshot
 │   └── 🖼️ powerbi.png                      # Power BI dashboard screenshot
 │
 ├── 📄 README.md                            # Project overview and instructions
@@ -80,6 +83,7 @@ This project demonstrates a real-world data engineering pipeline using Microsoft
 ## Data Pipeline
 
 ### Bronze Layer
+
 **Notebook:** `01_bronze_raw_ingestion.ipynb`
 
 - Calls the USGS GeoJSON API with a parameterized date range
@@ -92,6 +96,7 @@ This project demonstrates a real-world data engineering pipeline using Microsoft
 ---
 
 ### Silver Layer
+
 **Notebook:** `02_silver_transformation.ipynb`
 
 - Reads raw JSON using `spark.read.json()`
@@ -106,7 +111,7 @@ This project demonstrates a real-world data engineering pipeline using Microsoft
 <summary>View Silver Layer Transformations</summary>
 
 | Raw Field | Transformed Column | Type |
-|---|---|---|
+| --- | --- | --- |
 | `geometry.coordinates[0]` | `longitude` | Double |
 | `geometry.coordinates[1]` | `latitude` | Double |
 | `geometry.coordinates[2]` | `elevation` | Double |
@@ -123,6 +128,7 @@ This project demonstrates a real-world data engineering pipeline using Microsoft
 ---
 
 ### Gold Layer
+
 **Notebook:** `03_gold_enrichment.ipynb`
 
 - Reads from `earthquake_events_silver` filtered by `start_date`
@@ -144,7 +150,7 @@ This project demonstrates a real-world data engineering pipeline using Microsoft
 <summary>View Full Schema — earthquake_events_gold</summary>
 
 | Column | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `id` | String | Unique event identifier |
 | `latitude` | Double | Latitude of the earthquake |
 | `longitude` | Double | Longitude of the earthquake |
@@ -166,7 +172,7 @@ This project demonstrates a real-world data engineering pipeline using Microsoft
 ## Technologies Used
 
 | Technology | Purpose |
-|---|---|
+| --- | --- |
 | **Microsoft Fabric** | Cloud platform (Lakehouse, Notebooks, Data Factory, Power BI) |
 | **Python** | Bronze layer API ingestion |
 | **PySpark** | Silver and Gold layer data transformation |
